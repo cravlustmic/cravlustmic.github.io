@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRAVLUSTMIC</title>
+  <meta name="description" content="CRAVLUSTMIC — DMs and the Lounge.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💋</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="wordmark">CRAV<span>LUST</span>MIC</div>
+    <nav class="nav">
+      <button class="nav-btn active" id="nav-dms" data-view="dms">
+        <span class="nav-ico">✉</span> DMs
+      </button>
+      <button class="nav-btn" id="nav-lounge" data-view="lounge">
+        <span class="nav-ico">🥂</span> Lounge
+        <span class="badge" id="lounge-badge">$10/mo</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ DMs VIEW ============ -->
+  <main class="view" id="view-dms">
+    <div class="dms-layout">
+      <aside class="thread-list" id="thread-list">
+        <div class="pane-title">Messages</div>
+        <!-- threads injected by app.js -->
+      </aside>
+      <section class="chat" id="chat">
+        <div class="chat-header" id="chat-header">
+          <button class="back-btn" id="chat-back" aria-label="Back to messages">‹</button>
+          <div class="chat-peer" id="chat-peer">Select a conversation</div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-empty" id="chat-empty">
+            <div class="chat-empty-ico">✉</div>
+            <p>Pick a conversation to start chatting.</p>
+          </div>
+        </div>
+        <form class="chat-compose" id="chat-compose">
+          <input type="text" id="chat-input" placeholder="Type a message…" autocomplete="off" maxlength="500" disabled>
+          <button type="submit" id="chat-send" disabled>Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ LOUNGE VIEW ============ -->
+  <main class="view hidden" id="view-lounge">
+
+    <!-- Paywall (shown when not subscribed) -->
+    <section class="lounge-gate" id="lounge-gate">
+      <div class="gate-card">
+        <div class="gate-glow"></div>
+        <div class="gate-emblem">🥂</div>
+        <h1>THE LOUNGE</h1>
+        <p class="gate-tag">Where the night never ends.</p>
+        <ul class="gate-perks">
+          <li>Exclusive members-only posts</li>
+          <li>A feed curated to <em>your</em> taste</li>
+          <li>New drops every week</li>
+        </ul>
+        <div class="gate-price"><span class="price-num">$10</span><span class="price-per">/ month</span></div>
+        <button class="btn-hot" id="btn-subscribe">Unlock the Lounge</button>
+        <p class="gate-fine">Cancel anytime. Access activates instantly after payment.</p>
+      </div>
+    </section>
+
+    <!-- Taste picker (shown after subscribing, before taste is chosen) -->
+    <section class="taste hidden" id="lounge-taste">
+      <h1 class="taste-q">What is your Taste?</h1>
+      <p class="taste-sub">The Lounge shows you only what you crave.</p>
+      <div class="taste-options">
+        <button class="taste-card" data-taste="men">
+          <div class="taste-emblem taste-emblem-men">♂</div>
+          <div class="taste-name">Men</div>
+        </button>
+        <button class="taste-card" data-taste="women">
+          <div class="taste-emblem taste-emblem-women">♀</div>
+          <div class="taste-name">Women</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feed (shown once subscribed + taste chosen) -->
+    <section class="feed hidden" id="lounge-feed">
+      <div class="feed-header">
+        <div class="feed-title">The Lounge <span class="feed-taste-pill" id="feed-taste-pill"></span></div>
+        <button class="btn-ghost" id="btn-change-taste">Change taste</button>
+      </div>
+      <div class="feed-posts" id="feed-posts">
+        <!-- posts injected by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">CRAVLUSTMIC · 18+ · <button class="linklike" id="btn-reset">Reset demo</button></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
